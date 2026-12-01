@@ -6,9 +6,10 @@ command-line tool.
 
 <img src="docs/screenshot.png" width="360" alt="The app showing battery, sound presets, touch controls and Find my buds">
 
-Tested on a **Redmi Buds 6 Play** and a **Redmi Buds 6 Lite**. Other Xiaomi buds
-built on the same JieLi-based protocol (Redmi Buds 6 Active, Buds 5, …) will
-probably work too, but their feature sets differ. Reports are welcome.
+Tested on a **Redmi Buds 6 Play**, a **Redmi Buds 6 Lite** and a **Redmi Buds 6
+Pro** (Airoha, VID `0x2717` / PID `0x509e`, control channel **24**). Other Xiaomi
+buds built on the same protocol (Redmi Buds 6 Active, Buds 5, …) will probably
+work too, but their feature sets differ. Reports are welcome.
 
 ## Features
 

@@ -30,6 +30,13 @@ service is on channel **29** (`sdptool` is not needed to find it: the client jus
 tries both). The plain-SPP channels 1/2/5 are also open on the 6 Play but are not
 the RCSP endpoint the app uses (`sdptool browse` lists all of them).
 
+On the **Redmi Buds 6 Pro** (`2717 509e`, Airoha rather than JieLi) `fd2d` is on
+channel **24**, and the neighbouring vendor services are worth knowing because
+they are *not* RCSP: `Airoha_APP` (`00000000-…0099aabbccddeeff`) sits on 21 and
+`df21fe2c` (Fast Pair) on 23 — both accept an RFCOMM connection and stay silent.
+`sdptool` is in `bluez-deprecated-tools` on Arch and is usually absent, so the
+probe list is the only discovery path there is: channel 24 has to be in it.
+
 Beware: not every channel that accepts an RFCOMM connection speaks RCSP. On the
 6 Lite, channel 12 connects and then stays silent — probing it by hand looks like
 a failed auth handshake rather than a closed channel.
@@ -357,6 +364,9 @@ Traps, all confirmed on the 6 Lite:
   `NOTIFY_DEVICE_CONFIG` is sent. Poll config id 11 to read the mode.
 - The app refuses to switch modes while the buds sit in the case (the taps do
   nothing), so test or script the change with the buds outside it.
+- Confirmed again on the Redmi Buds 6 Pro (Airoha): writing config id 11 stores
+  the mode and reads back correctly while the DSP never switches. Only
+  `SET_TARGET_INFO` attribute 4 moves the audio path.
 
 ## Firmware capabilities, probed (2026-10-31)
 
