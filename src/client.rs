@@ -30,8 +30,9 @@ pub fn find_paired_buds() -> Option<String> {
 
 /// RFCOMM channels to try when SDP is unavailable, most likely first.
 ///
-/// The MIUI UUID (`0000fd2d-…`) sits on channel **6** on the Redmi Buds 6 Play
-/// and on channel **29** on the Redmi Buds 6 Lite, so both have to be probed.
+/// The MIUI UUID (`0000fd2d-…`) sits on channel **6** on the Redmi Buds 6 Play,
+/// on channel **29** on the Redmi Buds 6 Lite and on channel **24** on the Redmi
+/// Buds 6 Pro, so all three have to be probed.
 /// 1–5 are the plain-SPP channels some JieLi firmwares expose; they answer
 /// immediately when absent.
 ///
@@ -39,7 +40,7 @@ pub fn find_paired_buds() -> Option<String> {
 /// accept the RFCOMM connection (channel 12 does on the 6 Lite) and then sit
 /// silent, so a wide sweep both wastes the connect timeout and can stop at a
 /// channel that never answers the auth challenge.
-const CHANNEL_CANDIDATES: [u8; 7] = [6, 29, 5, 4, 3, 2, 1];
+const CHANNEL_CANDIDATES: [u8; 8] = [6, 29, 24, 5, 4, 3, 2, 1];
 
 const CONNECT_TIMEOUT_MS: i32 = 15_000;
 const IO_TIMEOUT_MS: i32 = 8_000;
@@ -528,6 +529,13 @@ mod tests {
         assert_eq!(CHANNEL_CANDIDATES[1], 29);
         assert!(CHANNEL_CANDIDATES.contains(&6));
         assert!(CHANNEL_CANDIDATES.contains(&29));
+    }
+
+    #[test]
+    fn channel_candidates_includes_buds_6_pro() {
+        assert!(CHANNEL_CANDIDATES.contains(&24));
+        // SDP comes first; the probe order only matters when sdptool is absent
+        assert_eq!(CHANNEL_CANDIDATES[2], 24);
     }
 
     #[test]
